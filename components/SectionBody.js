@@ -1,15 +1,41 @@
 import { useLanguage } from "@/context/Providers";
+import { BRAND } from "@/lib/brand";
+import TechIcon from "./TechIcon";
 
 // Contenido de cada sección. El texto vive en lib/i18n.js.
+// Etiquetas: con icono plano cuando la tecnología lo tiene (PrestaShop, Bash, Git, Python...).
 function Tags({ items }) {
+  if (!items?.length) return null;
   return (
     <ul className="tags">
       {items.map((tag) => (
         <li key={tag} className="tag">
+          <TechIcon name={tag} className="tag-icon" />
           {tag}
         </li>
       ))}
     </ul>
+  );
+}
+
+// Tecnologías de About me, agrupadas: iconos grises que toman su color real al pasar el ratón.
+// Sin títulos visibles: cada grupo y cada icono se anuncian a los lectores de pantalla (aria-label y texto oculto).
+function StackGroups({ groups }) {
+  return (
+    <div className="stack-groups">
+      {groups.map((g) => (
+        <div key={g.label}>
+          <ul className="stack" aria-label={g.label}>
+            {g.items.map((name) => (
+              <li key={name} style={{ "--brand": BRAND[name] }}>
+                <TechIcon name={name} />
+                <span className="sr-only">{name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -83,5 +109,16 @@ function Experience({ items }) {
 export default function SectionBody({ id, content, projectStats }) {
   if (id === "projects") return <Projects content={content} stats={projectStats} />;
   if (id === "experience") return <Experience items={content.items} />;
-  return <p className="section-text">{content.body}</p>;
+  return (
+    <div className="about">
+      <div className="about-text">
+        {content.body.map((p) => (
+          <p key={p} className="section-text">
+            {p}
+          </p>
+        ))}
+      </div>
+      <StackGroups groups={content.stackGroups} />
+    </div>
+  );
 }

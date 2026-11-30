@@ -50,6 +50,7 @@ const personJsonLd = JSON.stringify({
   name: "Enzo Espiño",
   url: siteUrl,
   jobTitle: "Full-Stack Developer",
+  worksFor: { "@type": "Organization", name: "Indra Group" },
   sameAs: ["https://github.com/enzoespino", "https://www.linkedin.com/in/enzoespino/"],
 });
 

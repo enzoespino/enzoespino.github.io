@@ -469,6 +469,51 @@ body {
   background: rgb(var(--accent));
   box-shadow: 0 0 0.7em rgb(var(--accent) / 0.6);
 }
+/* Tecnologías: un solo gris (el del texto secundario), sin colores de marca.
+   Al pasar el ratón suben al color del texto y aparece el nombre. */
+.stack {
+  display: grid;
+  grid-template-columns: repeat(6, 1.5rem);
+  gap: 1.25rem 1.6rem;
+  margin-top: 2.25rem;
+  color: rgb(var(--muted));
+}
+@media (min-width: 640px) {
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem 1.5rem;
+  }
+}
+.stack li {
+  position: relative;
+  display: flex;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.stack svg {
+  width: 100%;
+  height: 100%;
+  opacity: 0.68;
+  transition: opacity 150ms ease, color 150ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  /* Al pasar el ratón, el icono toma su color real. */
+  .stack li:hover svg {
+    opacity: 1;
+    color: var(--brand, rgb(var(--fg)));
+  }
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+}
+.tag-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-right: 0.4rem;
+  opacity: 0.8;
+}
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -601,5 +646,58 @@ body {
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* About me: texto a la izquierda y las tecnologías agrupadas a la derecha. */
+.section-inner:has(.about) {
+  max-width: none;
+}
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 2.5rem;
+}
+.about-text .section-text + .section-text {
+  margin-top: 1rem;
+}
+.stack-groups {
+  display: grid;
+  gap: 1.75rem;
+}
+.stack-groups .stack {
+  margin-top: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1.75rem);
+  gap: 1.25rem 2.5rem;
+}
+@media (min-width: 640px) {
+  .stack-groups .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem 1.5rem;
+  }
+}
+.stack-groups .stack li {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+@media (min-width: 900px) {
+  .about {
+    grid-template-columns: minmax(0, 34rem) minmax(0, 29rem);
+    justify-content: space-between;
+    column-gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .stack-groups {
+    gap: 2.5rem;
+    padding-top: 0.5rem;
+  }
+  .stack-groups .stack {
+    gap: 1.25rem 1.5rem;
+  }
+  .stack-groups .stack li {
+    width: 2.25rem;
+    height: 2.25rem;
   }
 }

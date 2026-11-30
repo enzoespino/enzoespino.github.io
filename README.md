@@ -33,3 +33,7 @@ Al compilar, `lib/github.js` consulta la API de GitHub y rellena de cada proyect
 - Para que aparezca otro proyecto, añade su `repo` (`usuario/nombre`) en `sections.projects.items` de `lib/i18n.js`.
 - Si la API falla, se usan los valores manuales (`version`, `license`, `tags`) de ese mismo archivo.
 - El workflow de Pages se ejecuta cada día a las 00:00 (Madrid) para refrescar estos datos sin necesidad de commits.
+
+## Tech icons
+
+Icons in `lib/icons.js` come from [Simple Icons](https://simpleicons.org) (CC0) and, for Java, [Devicon](https://devicon.dev) (MIT). Brand names and logos belong to their respective owners. They are rendered as flat single-color SVGs (`currentColor`). To add one, add its name to `lib/icons.js`; tags without an icon simply show no logo.
