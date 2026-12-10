@@ -6,6 +6,7 @@ import "@fontsource/share-tech-mono/latin-400.css";
 import "./globals.css";
 import { Providers } from "@/context/Providers";
 import { translations } from "@/lib/i18n";
+import { GOATCOUNTER_ENDPOINT, GOATCOUNTER_SCRIPT } from "@/lib/analytics";
 
 const siteUrl = "https://enzoespino.github.io";
 const { title, description } = translations.en.meta;
@@ -58,11 +59,11 @@ const personJsonLd = JSON.stringify({
 // En desarrollo no se aplica porque el hot reload de Next necesita eval.
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline' ${GOATCOUNTER_SCRIPT}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
+  `img-src 'self' data: ${GOATCOUNTER_ENDPOINT.replace("/count", "")}`,
   "font-src 'self' data:",
-  "connect-src 'self'",
+  `connect-src 'self' ${GOATCOUNTER_ENDPOINT.replace("/count", "")}`,
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'none'",
@@ -86,6 +87,9 @@ export default function RootLayout({ children }) {
         )}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJsonLd }} />
+        {process.env.NODE_ENV === "production" && (
+          <script async data-goatcounter={GOATCOUNTER_ENDPOINT} src={GOATCOUNTER_SCRIPT} />
+        )}
       </head>
       <body>
         <Providers>{children}</Providers>
